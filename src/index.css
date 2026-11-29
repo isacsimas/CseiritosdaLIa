@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --color-cream-50: #FFFDF9;
+  --color-cream-100: #FFFBF7;
+  --color-cream-200: #FAF3EC;
+  --color-cream-300: #F3E8DC;
+  
+  --color-rose-surface: #FDF4F5;
+  --color-rose-border: #FCD5DC;
+  --color-rose-accent: #FB7185;
+  --color-cherry: #E11D48;
+  --color-cherry-dark: #BE123C;
+  --color-wine: #881337;
+  --color-wine-dark: #4C0519;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #FFFBF7;
+  color: #2D1518;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-serif);
+}
+
+/* Custom delicate focus rings for accessibility */
+:focus-visible {
+  outline: 2px solid #E11D48;
+  outline-offset: 2px;
+}
+
+/* Subtle pulse animation for floating WhatsApp */
+@keyframes softPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.4), 0 8px 10px -6px rgba(225, 29, 72, 0.2);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 20px 30px -5px rgba(225, 29, 72, 0.5), 0 10px 15px -6px rgba(225, 29, 72, 0.3);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Scroll Reveal Animations */
+.reveal-element {
+  transition-property: opacity, transform;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+.reveal-hidden.reveal-fade-up {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.reveal-hidden.reveal-fade-in {
+  opacity: 0;
+  transform: none;
+}
+
+.reveal-hidden.reveal-slide-left {
+  opacity: 0;
+  transform: translate3d(24px, 0, 0);
+}
+
+.reveal-hidden.reveal-slide-right {
+  opacity: 0;
+  transform: translate3d(-24px, 0, 0);
+}
+
+.reveal-hidden.reveal-scale {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-element,
+  .reveal-hidden.reveal-fade-up,
+  .reveal-hidden.reveal-fade-in,
+  .reveal-hidden.reveal-slide-left,
+  .reveal-hidden.reveal-slide-right,
+  .reveal-hidden.reveal-scale {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+

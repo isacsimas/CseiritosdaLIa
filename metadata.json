@@ -1,0 +1,6 @@
+{
+  "name": "Caseritos da Lia - Sabores Caseiros",
+  "description": "Salgados e doces artesanais preparados com carinho. Peça diretamente pelo WhatsApp: empadinhas, tortas, pastéis assados, sequilhos e sobremesas caseiras.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
