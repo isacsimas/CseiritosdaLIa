@@ -85,35 +85,6 @@ h1, h2, h3, .font-display {
   transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
 }
 
-@media (max-width: 767px) {
-  .reveal-element {
-    transition-duration: 450ms !important;
-    transition-delay: 0ms !important;
-  }
-
-  .reveal-hidden.reveal-fade-up {
-    transform: translate3d(0, 12px, 0);
-  }
-
-  .reveal-hidden.reveal-slide-left {
-    transform: translate3d(12px, 0, 0);
-  }
-
-  .reveal-hidden.reveal-slide-right {
-    transform: translate3d(-12px, 0, 0);
-  }
-
-  .reveal-hidden.reveal-scale {
-    transform: scale3d(0.97, 0.97, 1);
-  }
-
-  /* Skip off-screen rendering work on mobile until scrolled near */
-  .mobile-defer-section {
-    content-visibility: auto;
-    contain-intrinsic-size: auto 600px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .reveal-element,
   .reveal-hidden.reveal-fade-up,

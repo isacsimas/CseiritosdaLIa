@@ -15,7 +15,7 @@ const CARD_STAGGER_DELAYS: RevealDelay[] = [0, 100, 200];
 export const ProductsSection: React.FC = () => {
 
   return (
-    <section id="produtos" className="mobile-defer-section relative scroll-mt-16 py-10 sm:py-16 bg-[#FFFBF7]">
+    <section id="produtos" className="relative scroll-mt-16 py-10 sm:py-16 bg-[#FFFBF7]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Cabeçalho da Seção em formato citável (Resposta primeiro) */}

@@ -12,7 +12,7 @@ import { CalendarClock } from 'lucide-react';
 
 export const OrdersSection: React.FC = () => {
   return (
-    <section id="encomendas" className="mobile-defer-section relative scroll-mt-16 py-10 sm:py-16 bg-[#FFFBF7] overflow-hidden">
+    <section id="encomendas" className="relative scroll-mt-16 py-10 sm:py-16 bg-[#FFFBF7] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Card Destaque Grande e Chamativo com paleta Rosa + Vermelho Cereja */}

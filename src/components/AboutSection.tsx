@@ -14,7 +14,7 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
   return (
-    <section id="sobre" className="mobile-defer-section relative scroll-mt-16 overflow-hidden bg-[#FFF5F6] py-10 sm:py-16 border-y border-[#F7D6DC]">
+    <section id="sobre" className="relative scroll-mt-16 overflow-hidden bg-[#FFF5F6] py-10 sm:py-16 border-y border-[#F7D6DC]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           

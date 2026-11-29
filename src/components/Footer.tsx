@@ -32,7 +32,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   };
 
   return (
-    <footer id="contato" className="mobile-defer-section relative overflow-hidden border-t border-[#F7CCD5] bg-[#2A050E] text-[#FFF5F7]">
+    <footer id="contato" className="relative overflow-hidden border-t border-[#F7CCD5] bg-[#2A050E] text-[#FFF5F7]">
       <div className="mx-auto max-w-7xl px-4 pt-10 pb-20 sm:py-12 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8 items-start">
           

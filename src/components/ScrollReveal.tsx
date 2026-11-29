@@ -61,7 +61,7 @@ function getSharedObserver(): IntersectionObserver | null {
     sharedObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
             const cb = revealCallbacks.get(entry.target);
             if (cb) {
               revealCallbacks.delete(entry.target);
@@ -72,8 +72,8 @@ function getSharedObserver(): IntersectionObserver | null {
         }
       },
       {
-        threshold: 0.01,
-        rootMargin: '60px 0px 40px 0px',
+        threshold: 0.05,
+        rootMargin: '80px 0px -28px 0px',
       }
     );
   }
@@ -106,12 +106,16 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
     }
 
     let cancelled = false;
-    let rafId = 0;
+    let raf1 = 0;
+    let raf2 = 0;
 
     revealCallbacks.set(el, () => {
       if (cancelled) return;
-      rafId = window.requestAnimationFrame(() => {
-        if (!cancelled) setIsVisible(true);
+      raf1 = window.requestAnimationFrame(() => {
+        if (cancelled) return;
+        raf2 = window.requestAnimationFrame(() => {
+          if (!cancelled) setIsVisible(true);
+        });
       });
     });
 
@@ -119,7 +123,8 @@ export const ScrollReveal: React.FC<ScrollRevealProps> = ({
 
     return () => {
       cancelled = true;
-      window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(raf1);
+      window.cancelAnimationFrame(raf2);
       revealCallbacks.delete(el);
       observer.unobserve(el);
     };
