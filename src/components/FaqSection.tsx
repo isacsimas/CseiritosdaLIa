@@ -13,7 +13,7 @@ export const FaqSection: React.FC = () => {
   return (
     <section
       id="perguntas-frequentes"
-      className="relative scroll-mt-16 bg-[#FFF5F6] py-10 sm:py-16 border-t border-[#F7D6DC]"
+      className="mobile-defer-section relative scroll-mt-16 bg-[#FFF5F6] py-10 sm:py-16 border-t border-[#F7D6DC]"
     >
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
         <div className="text-center">

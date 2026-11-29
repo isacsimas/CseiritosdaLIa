@@ -40,7 +40,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath = '/', onNavigate })
   };
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-[#F7D6DC] bg-[#FFFBF7]/95 backdrop-blur-md transition-all duration-200 shadow-xs">
+    <header className="sticky top-0 z-40 w-full border-b border-[#F7D6DC] bg-[#FFFBF7]/98 md:bg-[#FFFBF7]/95 md:backdrop-blur-md shadow-xs">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:py-3 sm:px-6 lg:px-8">
         {/* Zona 1: Marca com Logo oficial Caseiritos da Lia */}
         <a
@@ -106,7 +106,7 @@ export const Header: React.FC<HeaderProps> = ({ currentPath = '/', onNavigate })
 
       {/* Menu Mobile desdobrável */}
       {mobileMenuOpen && (
-        <div className="border-b border-[#F5CCD4] bg-[#FFFBF7] px-4 pt-3 pb-6 shadow-xl lg:hidden animate-in fade-in slide-in-from-top-3 duration-200">
+        <div className="border-b border-[#F5CCD4] bg-[#FFFBF7] px-4 pt-3 pb-6 shadow-xl lg:hidden">
           <nav className="flex flex-col space-y-2" aria-label="Navegação mobile">
             {navLinks.map((link) => (
               <a

@@ -12,20 +12,19 @@ import { CalendarClock } from 'lucide-react';
 
 export const OrdersSection: React.FC = () => {
   return (
-    <section id="encomendas" className="relative scroll-mt-16 py-10 sm:py-16 bg-[#FFFBF7] overflow-hidden">
+    <section id="encomendas" className="mobile-defer-section relative scroll-mt-16 py-10 sm:py-16 bg-[#FFFBF7] overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         
         {/* Card Destaque Grande e Chamativo com paleta Rosa + Vermelho Cereja */}
-        <ScrollReveal variant="scale" duration={800} delay={0}>
           <div className="relative overflow-hidden rounded-3xl sm:rounded-[2.5rem] border-2 border-[#F7CCD5] bg-gradient-to-br from-[#FFF0F3] via-[#FFE8ED] to-[#FFF5F7] p-6 sm:p-10 lg:p-12 shadow-xl shadow-rose-950/5">
             
-            {/* Efeitos de luz no fundo */}
+            {/* Efeitos de luz no fundo (ocultos no mobile para evitar custo de blur na GPU) */}
             <div
-              className="pointer-events-none absolute -top-32 -right-32 h-80 w-80 rounded-full bg-rose-300/30 blur-3xl"
+              className="pointer-events-none hidden md:block absolute -top-32 -right-32 h-80 w-80 rounded-full bg-rose-300/30 blur-3xl"
               aria-hidden="true"
             />
             <div
-              className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-pink-200/40 blur-3xl"
+              className="pointer-events-none hidden md:block absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-pink-200/40 blur-3xl"
               aria-hidden="true"
             />
 
@@ -123,7 +122,6 @@ export const OrdersSection: React.FC = () => {
             </div>
 
           </div>
-        </ScrollReveal>
 
       </div>
     </section>

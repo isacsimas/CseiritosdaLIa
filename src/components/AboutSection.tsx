@@ -14,7 +14,7 @@ interface AboutSectionProps {
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
   return (
-    <section id="sobre" className="relative scroll-mt-16 overflow-hidden bg-[#FFF5F6] py-10 sm:py-16 border-y border-[#F7D6DC]">
+    <section id="sobre" className="mobile-defer-section relative scroll-mt-16 overflow-hidden bg-[#FFF5F6] py-10 sm:py-16 border-y border-[#F7D6DC]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-8 lg:grid-cols-12 lg:gap-12">
           
@@ -32,7 +32,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
                       width={ABOUT_IMAGE_ASSET.width}
                       height={ABOUT_IMAGE_ASSET.height}
                       alt={ABOUT_IMAGE_ASSET.alt}
-                      className="h-full w-full object-cover object-top transition-transform duration-700 hover:scale-103"
+                      className="h-full w-full object-cover object-top transition-transform duration-700 md:hover:scale-103"
                       loading="lazy"
                       decoding="async"
                     />
@@ -47,7 +47,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onNavigate }) => {
                 delay={240}
                 className="absolute -bottom-5 right-2 sm:-bottom-8 sm:-right-6"
               >
-                <div className="rounded-2xl border border-rose-100 bg-white/95 p-3.5 sm:p-4 shadow-xl shadow-rose-950/10 backdrop-blur-xs">
+                <div className="rounded-2xl border border-rose-100 bg-white/95 p-3.5 sm:p-4 shadow-xl shadow-rose-950/10 md:backdrop-blur-xs">
                   <div className="flex items-center gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#FFF0F3] text-[#BE123C]">
                       <Heart className="h-6 w-6 fill-[#E11D48] text-[#E11D48]" />

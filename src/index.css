@@ -22,6 +22,7 @@ body {
   background-color: #FFFBF7;
   color: #2D1518;
   overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
 }
 
 h1, h2, h3, .font-display {
@@ -34,32 +35,29 @@ h1, h2, h3, .font-display {
   outline-offset: 2px;
 }
 
-/* Subtle pulse animation for floating WhatsApp */
+/* GPU-only subtle pulse animation (no box-shadow rasterization on every frame) */
 @keyframes softPulse {
   0%, 100% {
-    transform: scale(1);
-    box-shadow: 0 10px 25px -5px rgba(225, 29, 72, 0.4), 0 8px 10px -6px rgba(225, 29, 72, 0.2);
+    transform: scale3d(1, 1, 1);
   }
   50% {
-    transform: scale(1.04);
-    box-shadow: 0 20px 30px -5px rgba(225, 29, 72, 0.5), 0 10px 15px -6px rgba(225, 29, 72, 0.3);
+    transform: scale3d(1.04, 1.04, 1);
   }
 }
 
 .animate-soft-pulse {
-  animation: softPulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  animation: softPulse 3.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
 }
 
 /* Scroll Reveal Animations */
 .reveal-element {
   transition-property: opacity, transform;
   transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
 }
 
 .reveal-hidden.reveal-fade-up {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
+  transform: translate3d(0, 20px, 0);
 }
 
 .reveal-hidden.reveal-fade-in {
@@ -69,23 +67,51 @@ h1, h2, h3, .font-display {
 
 .reveal-hidden.reveal-slide-left {
   opacity: 0;
-  transform: translate3d(24px, 0, 0);
+  transform: translate3d(20px, 0, 0);
 }
 
 .reveal-hidden.reveal-slide-right {
   opacity: 0;
-  transform: translate3d(-24px, 0, 0);
+  transform: translate3d(-20px, 0, 0);
 }
 
 .reveal-hidden.reveal-scale {
   opacity: 0;
-  transform: scale(0.94);
+  transform: scale3d(0.95, 0.95, 1);
 }
 
 .reveal-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
-  will-change: auto;
+  transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+}
+
+@media (max-width: 767px) {
+  .reveal-element {
+    transition-duration: 450ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .reveal-hidden.reveal-fade-up {
+    transform: translate3d(0, 12px, 0);
+  }
+
+  .reveal-hidden.reveal-slide-left {
+    transform: translate3d(12px, 0, 0);
+  }
+
+  .reveal-hidden.reveal-slide-right {
+    transform: translate3d(-12px, 0, 0);
+  }
+
+  .reveal-hidden.reveal-scale {
+    transform: scale3d(0.97, 0.97, 1);
+  }
+
+  /* Skip off-screen rendering work on mobile until scrolled near */
+  .mobile-defer-section {
+    content-visibility: auto;
+    contain-intrinsic-size: auto 600px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -99,5 +125,8 @@ h1, h2, h3, .font-display {
     transform: none !important;
     transition: none !important;
   }
-}
 
+  .animate-soft-pulse {
+    animation: none !important;
+  }
+}

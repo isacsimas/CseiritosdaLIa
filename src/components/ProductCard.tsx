@@ -23,7 +23,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
             height={product.imageHeight}
             alt={product.imageAlt}
             onError={() => setImgError(true)}
-            className={`h-full w-full object-cover ${product.imagePosition ?? 'object-center'} transition-transform duration-500 will-change-transform group-hover:scale-105`}
+            className={`h-full w-full object-cover ${product.imagePosition ?? 'object-center'} transition-transform duration-500 md:group-hover:scale-105`}
             loading="lazy"
             decoding="async"
           />
@@ -39,7 +39,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         {/* Badge de especialidade */}
         {product.badgeText && (
           <div className="absolute top-3 left-3 z-10">
-            <span className="inline-flex items-center rounded-full bg-white/95 px-3 py-0.5 text-xs font-semibold text-[#881337] shadow-sm backdrop-blur-xs">
+            <span className="inline-flex items-center rounded-full bg-white/95 px-3 py-0.5 text-xs font-semibold text-[#881337] shadow-sm md:backdrop-blur-xs">
               {product.badgeText}
             </span>
           </div>

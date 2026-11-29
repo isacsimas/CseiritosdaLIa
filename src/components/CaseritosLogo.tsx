@@ -43,7 +43,7 @@ export const CaseritosLogo: React.FC<LogoProps> = ({
           height={size}
           decoding="async"
           onError={() => setImgError(true)}
-          className={`${sizeClasses} block aspect-square shrink-0 rounded-full object-cover object-center bg-white transition-transform duration-300 hover:rotate-3 hover:scale-105`}
+          className={`${sizeClasses} block aspect-square shrink-0 rounded-full object-cover object-center bg-white transition-transform duration-300 md:hover:rotate-3 md:hover:scale-105`}
         />
       ) : (
         <div

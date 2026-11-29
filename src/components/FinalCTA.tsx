@@ -6,7 +6,7 @@ import { trackConversionEvent } from '../seo/analytics.ts';
 
 export const FinalCTA: React.FC = () => {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-r from-[#9F1239] via-[#BE123C] to-[#E11D48] py-12 sm:py-16 text-white">
+    <section className="mobile-defer-section relative overflow-hidden bg-gradient-to-r from-[#9F1239] via-[#BE123C] to-[#E11D48] py-12 sm:py-16 text-white">
       {/* Detalhes de textura e brilho sutis */}
       <div
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent_50%)]"

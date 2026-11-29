@@ -25,13 +25,13 @@ export const Hero: React.FC = () => {
       id="inicio"
       className="relative overflow-hidden bg-gradient-to-b from-[#FFF5F6] via-[#FFFBF7] to-[#FFFBF7] pt-5 pb-10 sm:pt-8 sm:pb-14 lg:pt-12 lg:pb-16"
     >
-      {/* Elementos decorativos de fundo sutis */}
+      {/* Elementos decorativos de fundo sutis (ocultos no mobile para evitar custo de blur na GPU) */}
       <div
-        className="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-rose-200/35 blur-3xl"
+        className="pointer-events-none hidden md:block absolute -top-24 -right-24 h-80 w-80 rounded-full bg-rose-200/35 blur-3xl"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute top-1/2 -left-20 h-72 w-72 rounded-full bg-pink-100/50 blur-2xl"
+        className="pointer-events-none hidden md:block absolute top-1/2 -left-20 h-72 w-72 rounded-full bg-pink-100/50 blur-2xl"
         aria-hidden="true"
       />
 
@@ -41,7 +41,7 @@ export const Hero: React.FC = () => {
           {/* Coluna de Conteúdo Editorial */}
           <div className="text-center lg:col-span-6 lg:text-left">
             <ScrollReveal variant="fade-up" duration={600} delay={0}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-white/80 px-3.5 py-1 shadow-xs backdrop-blur-xs">
+              <div className="inline-flex items-center gap-2 rounded-full border border-rose-200/80 bg-white/95 md:bg-white/80 px-3.5 py-1 shadow-xs md:backdrop-blur-xs">
                 <span className="h-2 w-2 rounded-full bg-[#E11D48]" />
                 <span className="text-[11px] sm:text-xs font-semibold tracking-wider text-[#881337] uppercase">
                   Alimentos Artesanais & Caseiros
@@ -118,7 +118,7 @@ export const Hero: React.FC = () => {
                       width={HERO_IMAGE_ASSET.width}
                       height={HERO_IMAGE_ASSET.height}
                       alt={HERO_IMAGE_ASSET.alt}
-                      className="h-full w-full object-cover object-[50%_72%] transition-transform duration-700 hover:scale-103"
+                      className="h-full w-full object-cover object-[50%_72%] transition-transform duration-700 md:hover:scale-103"
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
@@ -134,7 +134,7 @@ export const Hero: React.FC = () => {
                 delay={240}
                 className="absolute -bottom-4 left-2 sm:-bottom-6 sm:-left-5"
               >
-                <div className="flex items-center justify-center rounded-full bg-white/95 p-1.5 shadow-xl shadow-rose-950/15 border border-rose-100 backdrop-blur-xs transition-transform duration-300 hover:scale-105">
+                <div className="flex items-center justify-center rounded-full bg-white/95 p-1.5 shadow-xl shadow-rose-950/15 border border-rose-100 md:backdrop-blur-xs transition-transform duration-300 md:hover:scale-105">
                   <CaseritosLogo size={92} showTextBeside={false} />
                 </div>
               </ScrollReveal>
@@ -146,7 +146,7 @@ export const Hero: React.FC = () => {
                 delay={300}
                 className="absolute -top-3 right-2 sm:-top-4 sm:-right-4"
               >
-                <div className="rounded-2xl border border-rose-100/80 bg-white/95 px-3 py-2 sm:px-4 sm:py-2.5 shadow-lg shadow-rose-950/10 backdrop-blur-xs">
+                <div className="rounded-2xl border border-rose-100/80 bg-white/95 px-3 py-2 sm:px-4 sm:py-2.5 shadow-lg shadow-rose-950/10 md:backdrop-blur-xs">
                   <div className="flex items-center gap-2">
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-rose-100 text-[#BE123C]">
                       <Sparkles className="h-4 w-4" />
